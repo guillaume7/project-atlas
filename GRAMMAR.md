@@ -1,4 +1,8 @@
-# Executable grammar v1
+# Executable grammars
+
+For the building, garden, road and settlement experiments see [Spatial grammar](SPATIAL.md) and [the prediction rules](atlas/relations.py). The single-cell comparison below remains the initial baseline.
+
+## Single-cell grammar
 
 The present task is to fill one known occupied foreground cell. The alphabet is the bank's top overlay IDs plus an empty sentinel of −1 for context. An unseen neighbor beyond the strip is unknown. A hidden tile is never consulted while matching candidates.
 

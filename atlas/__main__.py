@@ -35,9 +35,9 @@ class Viewer(SimpleHTTPRequestHandler):
 def serve(source,port):
     web=ROOT/"web"
     files={"/"+p.name:p for p in web.iterdir() if p.suffix in {".js",".css",".html"} and not p.is_symlink()}
-    files["/"]=web/"atlas.html"
+    files["/"]=web/"spatial.html"
     for folder,names in [(source,["graphics-1.bin","graphics-2.bin","graphics-3.bin","visual.json"]),
-                         (OUT,["originals.png","atlas.json","benchmark.json","completions.json"])]:
+                         (OUT,["originals.png","atlas.json","benchmark.json","completions.json","spatial.json"])]:
         for name in names:
             files["/library/dogs-of-war/"+name]=folder/name
     with ThreadingHTTPServer(("127.0.0.1",port),partial(Viewer,files=files)) as server:

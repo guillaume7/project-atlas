@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "coordinates": {"unit":"microtile","origin":"upper-left","axes":["east","south"],"reference":["strip","x","y"]},
   "evidence": {"A":"observed","B":"statistical","C":"visual interpretation","D":"general prior","E":"designer constraint","F":"hypothesis"},
   "levels": [
@@ -7,18 +7,42 @@
     {"level":1,"type":"BankTile","state":"observed","key":["bank","tile"]},
     {"level":2,"type":"Mask","state":"candidate","parts":["dx","dy","tile"]},
     {"level":3,"type":"AlignedRepeat","state":"candidate","parameters":["axis","step"]},
-    {"level":4,"type":"Parcel","state":"proposed"},
+    {"level":4,"type":"Parcel","state":"candidate","evidence":"F","examples":["Enclosed green","Walled plot"]},
     {"level":5,"type":"District","state":"proposed"},
-    {"level":6,"type":"Settlement","state":"proposed"},
+    {"level":6,"type":"Settlement","state":"partial","evidence":"F","criteria":["Roof alignment","Shared circulation","Deck and path"]},
     {"level":7,"type":"World","state":"proposed"}
   ],
+  "spatial": {
+    "reference":["strip","x","y"],
+    "common":["id","strip","mission","bank","kind","name","mask","box","edges"],
+    "roles":"C",
+    "thresholds":"E",
+    "extent":"bounded under detector criteria or fragment where assessed",
+    "kinds":{
+      "building":["roofRows","facadeRows","doors","basis","complete","probes"],
+      "garden":["rim","openings","area","planted","complete"],
+      "border":["length","above","below"],
+      "road":["axis","width","length","crosswalk"],
+      "span":["axis","width","length"],
+      "junction":["arms","center","corners"],
+      "crossing":["mask"],
+      "frontage":["buildings","component","contacts"],
+      "settlement":["buildings","completeMembers"],
+      "terrace":["buildings","routes","deck","paved","doorFrontages"]
+    }
+  },
   "edges": {
     "adjacent":{"direction":["N","E","S","W"],"evidence":"B","denominator":"all in-bounds neighbors of source symbol in bank"},
     "instanceOf":{"cardinality":"many-to-many","evidence":"B"},
     "variantOf":{"symmetric":true,"evidence":"F","transitive":false},
     "repeatsAt":{"fields":["axis","step","examples","exceptions","confidence"],"evidence":"B"},
     "connectsTo":{"state":"proposed","interface":["kind","position","normal","width","layer","required","evidence"]},
-    "partOf":{"cardinality":"many-to-many","state":"proposed"}
+    "partOf":{"cardinality":"many-to-many","state":"candidate","field":"buildings","evidence":"F"},
+    "alignedWith":{"field":"peers","key":["bank","width","height","roofRows"],"evidence":"B"},
+    "borders":{"field":"neighbors","contact":"cardinal","evidence":"B"},
+    "faces":{"field":"probes","maxDistance":3,"evidence":"E"},
+    "linkedByCentre":{"field":"links","reciprocal":true,"evidence":"B"},
+    "tracedToPaving":{"field":"routes","layer":"top","walkability":"unknown","evidence":"F"}
   },
   "constraints":[
     {"scope":"empirical corpus","predicate":"origin == original","evidence":"E","hard":true},

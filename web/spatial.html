@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spatial evidence · Project ATLAS</title><link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="spatial.css">
+<main>
+<header><div><small>PROJECT ATLAS / DOGS OF WAR</small><h1>Spatial evidence</h1></div>
+<div class="links"><a href="/atlas.html">Microtile inspector ↗</a><a href="/library/dogs-of-war/spatial.json" download>Save local observations ↓</a></div></header>
+<p id="loading" role="status">Reading locally decoded originals…</p>
+<div id="work" hidden>
+<nav><label>Structure<select id="kind"></select></label>
+<label>Extent<select id="extent"><option value="">All extents</option><option value="true">Bounded</option><option value="false">Fragment</option></select></label>
+<label>Observation<select id="instance"></select></label>
+<div class="row"><button id="prev" aria-label="Previous observation">←</button><small id="index"></small><button id="next" aria-label="Next observation">→</button></div></nav>
+<section>
+<div class="pane"><h2>Strip <span id="strip"></span> <small id="bank"></small></h2>
+<div id="scroll"><canvas id="map" width="384" height="2304" aria-label="Original strip. Select a cell to inspect its layers."></canvas></div>
+<div class="row legend"><span>Footprint</span><span>Related</span><span>Focus</span></div>
+<label class="row"><input type="checkbox" checked id="overlay">Show annotations</label>
+<p id="source"></p><a id="open">Inspect selected cell ↗</a></div>
+<div class="pane"><small id="status"></small><h2 id="title"></h2><div id="observations"></div></div>
+<div class="pane"><h2>Does the rule transfer?</h2>
+<p>Withhold a whole mission. Compare predictions against the most frequent answer in other missions of the same bank.</p>
+<label>Prediction task<select id="test"><option value="facade">Second facade row</option><option value="module">Lower architectural tile</option><option value="corner">Outer junction corner</option><option value="flower">Flowers below a border</option></select></label>
+<div id="result"></div><h3>Visit a held-out case</h3><div id="trials" class="row"></div><div id="trial" aria-live="polite"></div>
+<details><summary>Reading the evidence</summary><p>Names and part roles come from visual inspection. A bounded outline can include an opening. Anything beyond the strip remains unknown. A nearby path alone cannot establish access. All counts describe these candidates.</p><p>Role selection used the full corpus. Only prediction votes exclude the test mission. Repeated placements count separately.</p></details>
+</div></section></div></main><script type="module" src="spatial.js"></script></html>

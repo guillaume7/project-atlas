@@ -147,6 +147,10 @@ async function start(){
         const url=URL.createObjectURL(new Blob([JSON.stringify({revision:data.revision,notes},null,2)],{type:"application/json"}));
         const a=document.createElement("a");a.href=url;a.download="atlas-notes.json";a.click();URL.revokeObjectURL(url);
     };
-    $("work").hidden=false;$("loading").hidden=true;$("probe").selectedIndex=1;visit("2.3",1,13);
+    $("work").hidden=false;$("loading").hidden=true;
+    const query=new URLSearchParams(location.search);
+    const id=query.get("strip"),u=Number(query.get("x")),v=Number(query.get("y"));
+    if(maps.has(id)&&Number.isInteger(u)&&u>=0&&u<12&&Number.isInteger(v)&&v>=0&&v<72)visit(id,u,v);
+    else visit("2.3",1,13);
 }
 start().catch(e=>{$("loading").hidden=false;$("loading").textContent=e.message;console.error(e);});

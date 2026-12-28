@@ -1,0 +1,12 @@
+nav .row{margin:0 0 1px auto}nav button{margin:0}nav label{min-width:0}
+#instance{width:min(380px,88vw)}#title{margin-top:5px;font-size:23px}
+#observations>p:first-child,#trial{font:13px/1.6 ui-monospace,monospace}
+#observations .row{margin-top:8px}#observations button,#trial button{font-size:13px}
+#scroll{max-height:calc(100vh - 409px);scrollbar-color:#50685f #111b19}
+.legend{margin:10px 0;font-size:12px;gap:14px}.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:#ffcd60}
+.legend span+span:before{background:#60e5ed}.legend span:last-child:before{background:#fe85d8}
+meter{width:100%;height:14px;accent-color:#88d9b8}#trial{margin:12px 0}
+#trial p{font-size:13px}#test{width:100%}#result{padding-top:10px}
+#result strong{float:right}#open{font-size:14px}
+@media(max-width:640px){nav .row{margin:0}#scroll{max-height:50vh}}
+#result small{display:block;margin-bottom:8px}#result meter{display:block;margin:4px 0 10px}

@@ -6,10 +6,16 @@ Each local atlas records disk and bank digests, mission digests, pointer order, 
 
 * **A** covers indexed pixels, bank IDs, ordered layers, source offsets and coordinates.
 * **B** covers counts, empirical conditional probabilities, recurrent masks and repeat intervals. A mask's support is the union of distinct anchors across detectors. Method counts overlap. A recurring fragment can be a poor object.
-* **C** covers names assigned by visual inspection and saved corrections. The inference pipeline never imports those labels.
+* **C** covers names assigned by visual inspection and saved corrections. The initial mask learner never imports those labels. The spatial detector uses explicitly selected visual role families and keeps local user notes separate.
 * **D** includes assumptions such as an entrance needing a route. No such functional rule is established by pixel adjacency.
 * **E** covers explicit choices such as translation only and unknown borders.
 * **F** includes proposed variant links, functional interpretations and boundary explanations.
+
+## Assemblies and plots
+
+Each spatial observation has a strip-local footprint, axis-aligned bounds, bank, mission and touched edges. A complete flag describes visible extent under that detector. It says nothing about semantic or functional certainty. A template comparison separates the top symbol, nonempty backing overlays and ground. A town frontage can share its backing with another frontage while every visible panel changes.
+
+The [spatial grammar](SPATIAL.md) stores competing memberships. A house can align with its neighbour, border a planted region, face a nearby path and share a continuous exposed deck with a different neighbour. These relations are measured separately. Only a reciprocal, continuous road centre line yields a junction link. No edge authorises movement. The wider district and world remain unobserved.
 
 ## Worked case
 

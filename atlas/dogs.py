@@ -117,6 +117,10 @@ def build(folder, out):
     report,examples = benchmark(maps)
     for name,value in [("benchmark",report),("completions",examples)]:
         (out / (name+".json")).write_text(json.dumps(value,indent=2)+"\n")
+    from .relations import survey
+    spatial = survey(maps)
+    (out / "spatial.json").write_text(json.dumps(spatial,separators=(",",":"))+"\n")
+    (out / "spatial-summary.json").write_text(json.dumps(spatial["summary"],indent=2)+"\n")
     contact(folder,maps,banks,out)
     return result
 
