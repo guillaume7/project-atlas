@@ -1,0 +1,17 @@
+*
+!*/
+!/.gitignore
+!/*.md
+!/requirements.txt
+!/atlas/*.py
+!/atlas/ontology.json
+!/atlas/benchmark.json
+!/atlas/spatial-summary.json
+!/tests/*.py
+!/skills/tile-atlas/SKILL.md
+!/web/*.js
+!/web/*.html
+!/web/*.css
+/.local/
+/.venv/
+__pycache__/

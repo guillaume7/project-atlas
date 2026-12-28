@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "coordinates": {"unit":"microtile","origin":"upper-left","axes":["east","south"],"reference":["strip","x","y"]},
+  "evidence": {"A":"observed","B":"statistical","C":"visual interpretation","D":"general prior","E":"designer constraint","F":"hypothesis"},
+  "levels": [
+    {"level":0,"type":"IndexedPixels","state":"observed"},
+    {"level":1,"type":"BankTile","state":"observed","key":["bank","tile"]},
+    {"level":2,"type":"Mask","state":"candidate","parts":["dx","dy","tile"]},
+    {"level":3,"type":"AlignedRepeat","state":"candidate","parameters":["axis","step"]},
+    {"level":4,"type":"Parcel","state":"proposed"},
+    {"level":5,"type":"District","state":"proposed"},
+    {"level":6,"type":"Settlement","state":"proposed"},
+    {"level":7,"type":"World","state":"proposed"}
+  ],
+  "edges": {
+    "adjacent":{"direction":["N","E","S","W"],"evidence":"B","denominator":"all in-bounds neighbors of source symbol in bank"},
+    "instanceOf":{"cardinality":"many-to-many","evidence":"B"},
+    "variantOf":{"symmetric":true,"evidence":"F","transitive":false},
+    "repeatsAt":{"fields":["axis","step","examples","exceptions","confidence"],"evidence":"B"},
+    "connectsTo":{"state":"proposed","interface":["kind","position","normal","width","layer","required","evidence"]},
+    "partOf":{"cardinality":"many-to-many","state":"proposed"}
+  },
+  "constraints":[
+    {"scope":"empirical corpus","predicate":"origin == original","evidence":"E","hard":true},
+    {"scope":"mask","transformations":["translate"],"evidence":"E","hard":true},
+    {"scope":"strip edge","predicate":"outside == unknown","evidence":"E","hard":true}
+  ],
+  "visualProbes":[
+    {"bank":3,"ref":["2.3",1,13],"label":"car","evidence":"C"},
+    {"bank":2,"ref":["9.0",2,49],"label":"headstone","evidence":"C"},
+    {"bank":1,"ref":["5.0",2,20],"label":"hut","evidence":"C"}
+  ]
+}

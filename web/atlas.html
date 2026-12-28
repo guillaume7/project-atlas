@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS · Dogs of War</title><link rel="stylesheet" href="atlas.css">
+<main>
+<header><div><small>ORIGINAL LEVELS · RESEARCH</small><h1>ATLAS <span>/ Dogs of War</span></h1></div>
+<div class="links"><a href="/library/dogs-of-war/originals.png">Original contact sheet ↗</a>
+<a href="/library/dogs-of-war/atlas.json" download>Export evidence ↓</a></div></header>
+<p id="loading" role="status">Reading locally decoded terrain…</p>
+<div id="work" hidden>
+<nav><label>Original strip<select id="strip"></select></label>
+<label>Layer<select id="layer"><option>Composite</option><option>Ground</option><option>Overlays</option></select></label>
+<label>Visual probes<select id="probe"><option value="">Explore freely</option><option value="2.3,1,13">Town · car</option><option value="9.0,2,49">Country · headstone</option><option value="5.0,2,20">Desert · hut</option><option value="2.0,7,38">Town · bus</option></select></label>
+</nav>
+<section>
+<div class="pane"><h2>Original <small id="where"></small></h2>
+<div id="scroll"><canvas id="map" width="192" height="1152" aria-label="Select a terrain cell"></canvas></div>
+<p id="source"></p></div>
+<div class="pane" id="middle">
+<div id="research">
+<h2>Cell evidence</h2><div id="layers" class="row"></div>
+<h3>Competing masks</h3><select id="matches" aria-label="Candidate mask"></select>
+<div id="object"></div><div id="occurrences" class="row"></div>
+<h3>Spacing &amp; possible variants</h3><div id="relations"></div>
+</div>
+</div>
+<div class="pane"><h2>Neighbor evidence</h2>
+<p>Top overlay, within this bank. Select a count to visit a supporting example.</p><div id="rules"></div>
+<details><summary>Held-out reconstructions</summary><p id="accuracy"></p><div class="row" id="cases"></div><div id="case"></div></details>
+<details><summary>Research notes</summary>
+<label>Interpretation or correction<textarea rows="3" id="note"></textarea></label>
+<div class="row"><button id="save">Save locally</button><button id="export">Export notes</button></div><p id="saved"></p></details>
+<p id="stats"></p></div>
+</section></div></main><script type="module" src="atlas.js"></script></html>
