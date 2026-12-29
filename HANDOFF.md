@@ -1,5 +1,7 @@
 # Next investigation
 
+The first [cemetery pilot](CEMETERY.md) addresses item 4 below. The interactive parcel prototypes are authored hypotheses and must stay outside the evidence corpus.
+
 Start with the [spatial results](SPATIAL.md). Compare both town panels, the missed country facades, and the two competing circulation graphs in 9.3. Freeze a new evaluation on independent outlines before synthesis. Then review [the protocol](EXPERIMENTS.md) and [the negative result](EVALUATION.md). Rebuild from a local disk and verify the aggregate report. Rendered originals, learned masks and detailed records remain local. The Frontier editor belongs to the sibling workbench.
 
 1. Audit transition geometry at stage offsets 0x651a, 0x1bc6 and 0x864c against original camera captures. Record the visible rectangle and active stream per frame. Resolve the 14–16 empty-row band before joining strips or measuring land-use density.

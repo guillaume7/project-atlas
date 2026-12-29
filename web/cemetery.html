@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cemetery study · ATLAS</title><link rel="stylesheet" href="atlas.css">
+<style>
+main{max-width:1180px}section{grid-template-columns: minmax(260px,1fr) minmax(370px,1.65fr)}
+canvas{display:block;max-width:100%;image-rendering:pixelated;margin:auto}
+figure{margin:12px 0;background:#101b17;padding:12px;display:grid;align-items:center;min-height:320px}
+#sample{width:100%}#design{max-height:490px;object-fit:contain}
+nav{gap:16px}#save{margin-left:auto}#work[hidden]{display:none}
+@media(max-width:750px){section{grid-template-columns:1fr}figure{min-height:0}nav{gap:8px}}
+</style>
+<main><header><div><small>PROJECT ATLAS / COUNTRY BANK / STUDY 02</small><h1>Cemetery parcels</h1></div>
+<div class="links"><a href="/">Spatial evidence ↗</a><a href="http://127.0.0.1:8001/frontier.html?map=orchard" target="_blank" rel="noopener">Open Frontier ↗</a></div></header>
+<p id="status">Loading local terrain…</p>
+<div id="work" hidden>
+<nav><label>Row pattern<select id="type"><option>Aisles</option><option>Compact</option></select></label>
+<label>Rows<select id="rows"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Plots per side<select id="pairs"><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>Gates<select id="gates"><option value="1">South</option><option value="2">North + south</option></select></label>
+<label>Garden wing<select id="side"><option value="">None</option><option value="west" selected>West</option><option value="east">East</option></select></label>
+<label>Frontage<select id="street"><option value="1">Cottages + lane</option><option value="0">Gates only</option></select></label>
+<button id="save" class="active">Download Frontier stamp ↓</button></nav>
+<section><article class="pane"><small>01 / ORIGINAL STRIP</small><h2>Observed arrangement</h2>
+<select id="patch" aria-label="Original patch"></select><figure><canvas id="sample"></canvas></figure>
+<p id="evidence"></p><p id="trial"></p><h3>Residential evidence</h3><p id="setback"></p><select id="door" aria-label="Inspect threshold"></select><canvas id="threshold"></canvas></article>
+<article class="pane"><small>02 / AUTHORED GRAMMAR</small><h2 id="size"></h2>
+<figure><canvas id="design"></canvas></figure>
+<p id="readout" aria-live="polite"></p><p>Hover over a tile to inspect its stack. Spacing comes from the source patterns. Symmetry, gate placement, central walk and planting are design choices.</p>
+<p>In Frontier, choose <b>The Orchard → Import</b>, select the stamp and click to place it. Use Fit to street to preview an approach, or Build new neighborhood to replace this map with a street plan around the parcel. Dark cutouts preserve existing terrain. Undo restores the previous terrain.</p></article></section>
+</div></main><script type="module" src="cemetery.js"></script></html>

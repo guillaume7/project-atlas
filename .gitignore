@@ -8,6 +8,7 @@
 !/atlas/benchmark.json
 !/atlas/spatial-summary.json
 !/tests/*.py
+!/tests/neighborhoods.mjs
 !/skills/tile-atlas/SKILL.md
 !/web/*.js
 !/web/*.html

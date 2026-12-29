@@ -121,6 +121,8 @@ def build(folder, out):
     spatial = survey(maps)
     (out / "spatial.json").write_text(json.dumps(spatial,separators=(",",":"))+"\n")
     (out / "spatial-summary.json").write_text(json.dumps(spatial["summary"],indent=2)+"\n")
+    from .cemetery import bundle
+    (out / "cemetery.json").write_text(json.dumps(bundle(maps),separators=(",",":")))
     contact(folder,maps,banks,out)
     return result
 
