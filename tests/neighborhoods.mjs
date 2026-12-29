@@ -2,7 +2,7 @@
 import {readFileSync as read} from "node:fs";
 import assert from "node:assert/strict";
 import {catalog} from "../../amiga-assets-workbench/assets/browser/dow_terrain.js";
-import {deploy} from "../../amiga-assets-workbench/assets/browser/dow_worlds.js";
+import {deploy,check} from "../../amiga-assets-workbench/assets/browser/dow_worlds.js";
 import {neighborhood} from "../../amiga-assets-workbench/assets/browser/dow_parcels.js";
 import {worldCoach} from "../../amiga-assets-workbench/assets/browser/dow_coach.mjs";
 const dir="../amiga-assets-workbench/.local/library/dogs-of-war/";
@@ -10,8 +10,16 @@ const book=catalog(JSON.parse(read(dir+"visual.json")).missions);
 const {plans}=JSON.parse(read(".local/cemetery.json"));
 const {module,instance:{exports:e}}=await WebAssembly.instantiate(read(dir+"shooter.wasm"));
 let wins=0,full=0;
-for(const p of plans){
-    const w=neighborhood(book,p);
+const seeds=[1,7,23,61];
+const signatures=new Set();
+for(const seed of seeds)for(const p of plans){
+    const w=neighborhood(book,p,seed);
+    if(p===plans[0])signatures.add(JSON.stringify(w.cells));
+    for(const l of w.lots.filter(l=>l.source&&l.h===6)){
+        for(let v=l.y;v<l.y+l.h;v++)for(let u=l.x;u<l.x+l.w;u++){
+            if([22,49].includes(w.cells[60*v+u].at(-1)))check({...w,exit:[u,v+1]});
+        }
+    }
     deploy(e,w);
     const drive=worldCoach(e,module);
     while(e.status(5)<12000&&!e.status(2))drive();
@@ -20,5 +28,8 @@ for(const p of plans){
         if(new Int32Array(e.memory.buffer,e.entities(),8)[4]===3)full++;
     }
 }
-console.log({worlds:plans.length,wins,full});
-assert.equal(wins,plans.length);
+const worlds=plans.length*seeds.length;
+console.log({worlds,wins,full});
+assert.equal(signatures.size,seeds.length);
+assert.equal(wins,worlds);
+assert.equal(full,worlds);

@@ -58,6 +58,28 @@ async function boot(){
         draw($("threshold"),m.cells.slice((d.y-3)*12,(d.y+4)*12),12);
     };
     $("door").value=1;$("door").onchange();
+    const {buildings,shared,walls}=report.residential;
+    const complete=buildings.filter(b=>b.complete);
+    $("widths").textContent=complete.length+" bounded facades · widths "+complete.map(b=>b.box[2]).sort().join(", ")+
+        " tiles. "+shared.length+" connected surfaces serve multiple buildings. "+walls.length+" horizontal wall span has both corners visible.";
+    buildings.forEach((b,i)=>$("facade").add(new Option(b.strip+" · "+b.box[0]+","+b.box[1]+" · "+b.box[2]+" tiles · "+(b.complete?"bounded":"fragment"),i)));
+    $("facade").onchange=()=>{
+        const b=buildings[+$("facade").value],m=atlas.maps.find(m=>m.id===b.strip);
+        const first=Math.max(0,b.box[1]-1),end=Math.min(72,b.box[1]+b.box[3]+5);
+        draw($("streetView"),m.cells.slice(first*12,end*12),12);
+        const ctx=$("streetView").getContext("2d");
+        ctx.strokeStyle="#ffda75";ctx.lineWidth=1;
+        ctx.strokeRect(b.box[0]*16+.5,(b.box[1]-first)*16+.5,b.box[2]*16-1,b.box[3]*16-1);
+        ctx.strokeStyle="#fff";ctx.lineWidth=2;
+        for(const points of b.traces){
+            ctx.beginPath();
+            for(const [x,y] of points)ctx.lineTo(x*16+8,(y-first)*16+8);
+            ctx.stroke();
+        }
+        $("route").textContent=b.doors.length+" possible doors · "+(b.traces.length?"traced walks of "+b.traces.map(t=>t.length-1).join(", ")+" steps":"no exposed route confirmed");
+    };
+    $("facade").value=buildings.findIndex(b=>b.complete&&b.doors.length===2);
+    $("facade").onchange();
     update();$("work").hidden=false;
 }
 boot().catch(err=>$("status").textContent=err.message);

@@ -74,3 +74,14 @@ class CemeteryTests(TestCase):
                 self.assertIn(116,p["cells"][y*w+x])
                 self.assertIn(117,p["cells"][(y+1)*w+x])
                 self.assertTrue((x+1,y) in seen or (x-1,y) in seen)
+
+    @skipUnless(os.getenv("DOW_SOURCE"), "requires local workbench import")
+    def test_frontage_geometry(self):
+        from atlas.relations import survey
+        from atlas.residential import survey as measure
+        maps,_=load(Path(os.environ["DOW_SOURCE"]))
+        data=measure(survey(maps)["objects"],maps)
+        self.assertEqual(sorted(b["box"][2] for b in data["buildings"] if b["complete"]),[4,5,6,6,7,7])
+        self.assertEqual(data["steps"],{2:2,3:6,5:1})
+        self.assertEqual(len(data["shared"]),2)
+        self.assertEqual(data["walls"],[dict(strip="1.1",x=3,y=57,length=6)])

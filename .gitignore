@@ -16,3 +16,4 @@
 /.local/
 /.venv/
 __pycache__/
+!/tests/example.mjs

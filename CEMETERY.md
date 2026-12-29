@@ -72,3 +72,41 @@ Run node tests/neighborhoods.mjs from ATLAS after both local builds.
 The 288 variants completed with all three lives. The Python corpus test
 separately checks access to headstones, gates and doorsteps. Autopilot
 success alone says nothing about inner access or aesthetic quality.
+
+## Study 03 — facade width and shared approaches
+
+Open the frontage selector in the cemetery study. Gold outlines the
+detected building, and white traces show exposed walks to paving.
+The six bounded country buildings span 4, 5, 6, 6, 7 and 7 squares.
+Two have no recognized doorway. Width is a building measurement, not a
+property measurement. Cropped facades do not set width limits.
+
+The earlier five-door sample counted tile 22 alone. The broader spatial
+detector considers 21, 22 and 49 in detected facades. Nine of twelve
+possible doors lead across an exposed deck to paving. Two walks measure
+two steps, six measure three steps and one bends over five steps.
+The walks in 9.1 and 9.3 each include a connected surface serving doors
+on two different structures. A common approach does not establish common
+ownership or a party wall. A strict horizontal wall test requiring a visible
+corner at each end and only tile 45 between finds one six-square span
+at 1.1 (3,57). It excludes interrupted, cropped and other wall types.
+
+Frontier samples intact facades from 1.2, 9.0, 9.1 and 9.3. Width and
+threshold placement follow their source. Shifting the block, changing
+side-street spacing, leaving gaps between houses, and ending a divider
+at a common apron are procedural choices. The cemetery loop remains
+orthogonal. Choose a Seed under World generation, then Build new
+neighborhood with the imported parcel selected. Generate is the separate
+general-purpose world generator.
+
+Run these from the ATLAS root after both projects have local data.
+
+    node tests/example.mjs 7
+    node tests/neighborhoods.mjs
+
+The first command writes a private three-mission bundle to
+`.local/residential-campaign.json`. The second checks all 288 parcels at
+seeds 1, 7, 23 and 61. All 1,152 missions finished with three lives.
+The test also checks the approach tile of each sampled residential door.
+The seed sweep reuses the same evidence and is a gameplay regression
+test, not independent architectural validation.
