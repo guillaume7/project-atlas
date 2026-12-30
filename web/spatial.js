@@ -11,7 +11,7 @@ function row(parent){const r=add(parent,"div");r.className="row";return r;}
 function cellLink([id,x,y]){return "/atlas.html?strip="+id+"&x="+x+"&y="+y;}
 async function start(){
     const image=new Image();image.src=root+"originals.png";
-    const [data,{objects,tests,summary:s}]=await Promise.all([
+    const [data,{objects,tests,summary:s,morphology}]=await Promise.all([
         ...["atlas","spatial"].map(name=>fetch(root+name+".json").then(r=>r.json())),image.decode()
     ]);
     const byId=new Map(objects.map(o=>[o.id,o]));
@@ -77,6 +77,15 @@ async function start(){
         info.replaceChildren();
         p(w+" × "+h+" bounds · "+r.mask.length+" cells · "+(r.edges.length?"touches "+r.edges.join("/"):"inside strip"));
         const jump=id=>button(info,describe(byId.get(id)),()=>showObject(id));
+        const links=morphology?.edges.filter(e=>e.source===r.id||e.target===r.id)||[];
+        if(links.length){
+            heading("Urban morphology · "+r.id);
+            for(const e of links){
+                const target=e.source===r.id?e.target:e.source;
+                const note=e.contacts?e.contacts+" adjacent cells":e.length?e.length+" tiles":e.steps?e.steps+" steps from "+e.door.join(","):"candidate membership";
+                button(info,(e.source===r.id?"→ ":"← ")+e.relation+" · "+target+" · "+note,()=>showObject(target));
+            }
+        }
         if(r.kind==="building"){
             p(r.roofRows+" roof rows · "+r.facadeRows+" facade rows · "+r.basis+".");
             p(r.doors.length? "Possible doors at "+r.doors.map(a=>a.join(",")).join(" / ")+".":"No recognised door. An entrance is not assumed.");

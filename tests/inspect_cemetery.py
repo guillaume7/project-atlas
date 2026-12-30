@@ -13,6 +13,9 @@ def run():
         page = browser.new_page(viewport={"width":1280,"height":920})
         page.set_default_timeout(5000)
         page.on("pageerror", lambda e: print(e))
+        page.goto("http://127.0.0.1:8138/?object=9.1:6")
+        page.get_by_text("→ touchesWalk · 9.1:15",exact=False).click()
+        page.wait_for_url("**/?object=9.1:15")
         page.goto("http://127.0.0.1:8138/cemetery.html")
         page.wait_for_selector("#save")
         print(page.inner_text("#status"))
@@ -45,12 +48,28 @@ def run():
         assert all(after[(y+i//stamp['w'])*60+x+i%stamp['w']]==before[(y+i//stamp['w'])*60+x+i%stamp['w']] for i,s in enumerate(stamp['cells']) if not s)
         page.click("#undo")
         assert before==export()
+        page.click("details summary")
+        page.fill("#seed","7")
+        for stage in ("1","2"):
+            page.select_option("#growth",stage)
+            page.click("#district")
+            page.click("#undo")
+            assert before==export()
+        page.select_option("#growth","3")
         page.click("#district")
         assert "New neighborhood" in page.inner_text("#message")
         Path(".local/neighborhood.png").write_bytes(base64.b64decode(page.eval_on_selector("#map","c=>c.toDataURL().split(',')[1]")))
         page.click("#undo")
         assert before==export()
         print("Frontier stamp and undo verified")
+        page.select_option("#world","2")
+        page.fill("#seed","7")
+        for stage in ("1","2","3"):
+            page.select_option("#phase",stage)
+            page.click("#town")
+            assert "Market town" in page.inner_text("#message")
+            Path(".local/town"+stage+".png").write_bytes(base64.b64decode(
+                page.eval_on_selector("#map","c=>c.toDataURL().split(',')[1]")))
         browser.close()
 
 

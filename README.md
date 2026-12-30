@@ -1,5 +1,9 @@
 # Project ATLAS
 
+[Inverse planning and local memory](INVERSE.md) · Run `python3 -m atlas.brain maintain` from the project root.
+
+[Urban morphology and graph queries](MORPHOLOGY.md) · [Inspect a connected green](http://127.0.0.1:8138/?object=9.1:6)
+
 [Cemetery study and editor](CEMETERY.md) · [Original research prompt](RESEARCH_PROMPT.md) · [Open local parcel viewer](http://127.0.0.1:8138/cemetery.html)
 
 How much of a designed world can we infer from the original microtiles and their placements? ATLAS studies recurring objects, spatial relationships and architectural grammar. The first corpus is the Amiga version of Dogs of War. The repository contains code, methods and aggregate measurements. It contains no disks, tiles or playable levels.

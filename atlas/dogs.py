@@ -119,11 +119,19 @@ def build(folder, out):
         (out / (name+".json")).write_text(json.dumps(value,indent=2)+"\n")
     from .relations import survey
     spatial = survey(maps)
+    from .inverse import infer
+    from .morphology import build as morphology
+    graph = morphology(spatial["objects"])
+    spatial["morphology"] = {k:v for k,v in graph.items() if k!="nodes"}
     (out / "spatial.json").write_text(json.dumps(spatial,separators=(",",":"))+"\n")
     (out / "spatial-summary.json").write_text(json.dumps(spatial["summary"],indent=2)+"\n")
     from .cemetery import bundle
     from .residential import survey as residential
     parcels = bundle(maps)
+    growth = infer(graph)
+    for plan in parcels["plans"]:
+        plan["offsets"] = graph["offsets"]
+        plan["networks"] = growth["networks"]
     parcels["residential"] = residential(spatial["objects"], maps)
     (out / "cemetery.json").write_text(json.dumps(parcels,separators=(",",":")))
     contact(folder,maps,banks,out)

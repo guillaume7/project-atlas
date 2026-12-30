@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "coordinates": {"unit":"microtile","origin":"upper-left","axes":["east","south"],"reference":["strip","x","y"]},
   "evidence": {"A":"observed","B":"statistical","C":"visual interpretation","D":"general prior","E":"designer constraint","F":"hypothesis"},
   "levels": [
@@ -42,6 +42,7 @@
     "borders":{"field":"neighbors","contact":"cardinal","evidence":"B"},
     "faces":{"field":"probes","maxDistance":3,"evidence":"E"},
     "linkedByCentre":{"field":"links","reciprocal":true,"evidence":"B"},
+    "touchesWalk":{"source":"garden","target":"terrace","measurement":"unique adjacent exterior walk cells","evidence":"B"},
     "tracedToPaving":{"field":"routes","layer":"top","walkability":"unknown","evidence":"F"}
   },
   "constraints":[

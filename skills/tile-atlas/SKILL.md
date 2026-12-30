@@ -1,6 +1,6 @@
 ---
 name: tile-atlas
-description: Infer and test spatial grammars from a supplied microtileset and original human-authored tile maps. Use for inverse procedural modeling, object segmentation, boundary audits and held-out reconstruction. Exclude routine map painting and gameplay debugging.
+description: Infer and test spatial grammars from a supplied microtileset and original human-authored tile maps. Use for inverse procedural modeling, object segmentation, boundary audits held-out reconstruction, inverse planning and maintaining the local ATLAS evidence index. Exclude routine map painting and gameplay debugging.
 ---
 
 # Tile atlas
@@ -25,3 +25,31 @@ Run the [spatial protocol](../../SPATIAL.md). Check each of these comparisons us
 * For a road, check ordered shoulders, parallel kerbs and changes of width. A thick straight centre can produce false branches. Withhold outer corners and compare predictions by quadrant.
 * For a settlement, retain alternative membership by alignment, proximity and continuous exposed surfaces. Trace the visible steps from possible doors. Report how membership changes as the distance cutoff changes.
 * Report exact rows separately for bounded examples and fragments. Flag visual role selection on the evaluation corpus. The present experiments give no basis for asserting movement, district completion or a general world generator.
+
+## Investigate urban morphology
+
+Read [the morphology study](../../MORPHOLOGY.md). From the repository root run
+`python3 -m atlas.morphology` after rebuilding the local evidence. Follow
+a candidate green with `python3 -m atlas.morphology 9.1:6 --hops 2 --relation touchesWalk --relation tracedToPaving`.
+Keep the source IDs and boxes. Distinguish shared paving from ownership,
+contact edges from adjacent cells and static layouts from proposed growth.
+Use the spatial inspector to check each inference. Test design changes
+on generated layouts separately with `node tests/neighborhoods.mjs`.
+
+## Maintain local ATLAS memory
+
+Read [inverse planning](../../INVERSE.md). Use only the local CLI from
+the project root. After a new import or detector change run
+`python3 -m atlas.brain maintain`. For documentation-only updates use
+`python3 -m atlas.brain maintain --index-only`. Use `find "terms"` for
+lexical recall, `trace ID --hops 2` for evidence, `growth` for competing
+derivations and `note ID "text"` for a private hypothesis. Run `dream`
+before carrying a claim across revisions. It reports stale notes and
+counterexamples without editing them. Validate the original strip, box
+and stack before accepting a relationship. Keep notes private, separate
+from generated indexes. Do not equate growth counts with probabilities.
+
+For competing centers, compare direct and walk-constrained catchments
+in `growth`. Check the door anchors, ties and censored edges before
+interpreting the result. Run `node tests/history.mjs 100` for the
+three-era comparison. Keep simulated demand separate from source evidence.
